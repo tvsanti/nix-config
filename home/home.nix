@@ -149,6 +149,7 @@
         vagrant
         podman-compose
         go
+        spotify
         ledger-live-desktop
         eksctl
         postman
@@ -169,6 +170,16 @@
     services.sxhkd.enable = true;
     services.sxhkd.keybindings = {
       "super + o" = "firefox";
+    };
+
+    # Every `just dev` in the monorepo decrypts its secrets with the GPG key through sops.
+    # pinentry-gnome3 offers "save in password manager", so after the first prompt the
+    # keyring (unlocked by PAM at login) hands the passphrase to the agent on its own.
+    services.gpg-agent = {
+      enable = true;
+      pinentry.package = pkgs.pinentry-gnome3;
+      defaultCacheTtl = 28800;
+      maxCacheTtl = 86400;
     };
 
     programs.fzf.enable = true;
@@ -238,20 +249,6 @@
     # migrating it to $XDG_CONFIG_HOME; moving it would require manually
     # relocating the existing profile on every machine.
     programs.firefox.configPath = ".mozilla/firefox";
-    programs.firefox.policies = {
-      WebsiteFilter = {
-        Block = [
-          "*://*.youtube.com/*"
-          "*://youtu.be/*"
-          "*://*.linkedin.com/*"
-          "*://*.idealista.com/*"
-          "*://*.spotify.com/*"
-          "*://*.temu.com/*"
-          "*://*.amazon.es/*"
-          "*://*.amazon.com/*"
-        ];
-      };
-    };
 
     # The state version is required and should stay at the version you
     # originally installed.

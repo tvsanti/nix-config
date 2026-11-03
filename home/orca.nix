@@ -6,12 +6,12 @@
 
 let
   pname = "orca-ide";
-  version = "1.4.188";
+  version = "1.4.247";
 
   src = pkgs.fetchurl {
     url =
       "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-    hash = "sha256-LnDLXhmXQeVgKnBgglV1MZ9eA7wvqkuJzScyjz9V1LQ=";
+    hash = "sha256-bX36EpK54vcehFlHRqpgvr4oFqcxRaTSAV8o0rkZW28=";
   };
 
   # Only used to pull the desktop entry and icon out of the image.

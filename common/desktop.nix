@@ -10,6 +10,11 @@
 
   services.displayManager.defaultSession = "xsession";
 
+  # The keyring holds the GPG passphrase for sops (see home.nix); lightdm's PAM stack
+  # unlocks it with the login password so the i3 session never asks for it.
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.lightdm.enableGnomeKeyring = true;
+
   services.xserver = {
     videoDrivers = [ "modesetting" ];
     enable = true;
