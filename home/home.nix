@@ -3,6 +3,7 @@
     imports = [
       ./alacritty.nix
       ./screens.nix
+      ./claude-code.nix
     ];
     # Allow unfree packages
     xsession = {
@@ -153,7 +154,6 @@
         ledger-live-desktop
         eksctl
         postman
-        claude-code
         herdr
         (import ./orca.nix { inherit pkgs; }) # AppImage-wrapped, see orca.nix
         devenv
