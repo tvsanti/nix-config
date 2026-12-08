@@ -33,6 +33,10 @@
 
   programs.zsh.enable = true;
 
+  # Real dynamic loader for prebuilt non-Nix binaries
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [ stdenv.cc.cc.lib ];
+
   virtualisation.docker.enable = true;
 
   services.mysql = {

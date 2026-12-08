@@ -1,3 +1,4 @@
+{ claude-desktop, ... }:
 {
   home-manager.users.santiago = { pkgs, lib, ... }: {
     imports = [
@@ -111,7 +112,7 @@
         pkgs.nixfmt
         xsel # managing Xorg clipboard
         cachix
-        anki
+        anki-bin # anki's source build is broken on current nixos-unstable
         zathura # pdf reader
         scrot # making screenshots
         maim # screenshots with region selection
@@ -151,6 +152,11 @@
         podman-compose
         go
         spotify
+        # From a flake input (not in nixpkgs). Upstream still asks for
+        # `nodePackages.asar`, which nixos-unstable removed; asar is top-level now.
+        (claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override {
+          nodePackages = { inherit asar; };
+        })
         ledger-live-desktop
         eksctl
         postman

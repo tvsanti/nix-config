@@ -33,6 +33,10 @@
   just # command line runner
   libnotify # sending notifications to dunst
 
+  nodejs # node + npm
+  pnpm
+  uv # python package & project manager
+
   # I use it to shut off my external HDD when unmounting
   # with my eject-disk script
   hdparm

@@ -5,9 +5,12 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # Unofficial Linux repackaging of Claude Desktop (not in nixpkgs)
+    claude-desktop.url = "github:k3d3/claude-desktop-linux-flake";
+    claude-desktop.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, home-manager, claude-desktop, ... }:
     let
       system = "x86_64-linux";
 
@@ -16,6 +19,7 @@
       mkHost = hostName:
         nixpkgs.lib.nixosSystem {
           inherit system;
+          specialArgs = { inherit claude-desktop; };
 
           modules = [
             home-manager.nixosModules.home-manager
